@@ -1,0 +1,11 @@
+{
+  "mismatch": {
+    "status": 409,
+    "requestId": "c4bd87a9-ffe7-4fa6-bb9c-d8db1ed33c4e",
+    "message": "Rent schedule or amount mismatch"
+  },
+  "reconciled": {
+    "status": 200,
+    "requestId": "97112df2-48b8-4710-9dda-bdf8aaab7780"
+  }
+}

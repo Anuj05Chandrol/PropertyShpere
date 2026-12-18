@@ -1,0 +1,20 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/public/listings?lat=12"
+  },
+  "status": 422,
+  "requestId": "ac4fb0cf-44cc-43ac-81c1-413c41faaa1f",
+  "body": {
+    "error": {
+      "message": "Invalid input",
+      "details": [
+        {
+          "path": [],
+          "message": "Provide both latitude and longitude"
+        }
+      ],
+      "requestId": "ac4fb0cf-44cc-43ac-81c1-413c41faaa1f"
+    }
+  }
+}

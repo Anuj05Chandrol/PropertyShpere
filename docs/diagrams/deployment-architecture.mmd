@@ -1,0 +1,14 @@
+flowchart LR
+  LoopbackBrowser -->|Local HTTPS 8443| NGINX
+  NGINX --> NextJS
+  NGINX --> Express
+  subgraph PrivateComposeNetwork
+    NextJS
+    Express --> PostgreSQL
+    Express --> Redis
+    Express --> FastAPI
+    Worker --> PostgreSQL
+    Prometheus --> Express
+    Prometheus --> FastAPI
+  end
+  PostgreSQL --> LocalBackup

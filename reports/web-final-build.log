@@ -1,0 +1,96 @@
+ Image assessment13-web Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 614B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from web.Dockerfile
+#2 transferring dockerfile: 588B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-bookworm-slim
+#3 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 113B 0.0s done
+#4 DONE 0.0s
+
+#5 [build 1/7] FROM docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+#5 resolve docker.io/library/node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 25.64kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build 3/7] COPY package*.json ./
+#7 CACHED
+
+#8 [build 4/7] COPY frontend/package.json frontend/
+#8 CACHED
+
+#9 [build 2/7] WORKDIR /app
+#9 CACHED
+
+#10 [build 5/7] RUN npm ci --no-audit --no-fund
+#10 CACHED
+
+#11 [build 6/7] COPY frontend frontend
+#11 DONE 0.1s
+
+#12 [build 7/7] RUN npm run build
+#12 0.264 
+#12 0.264 > build
+#12 0.264 > npm --workspace frontend run build
+#12 0.264 
+#12 0.387 
+#12 0.387 > build
+#12 0.387 > next build
+#12 0.387 
+#12 0.671 ▲ Next.js 16.5.0 (Turbopack)
+#12 0.684 ✓ Running next.config.mjs took 12ms
+#12 0.711 
+#12 0.729   Creating an optimized production build ...
+#12 2.505 ✓ Compiled successfully in 1773ms
+#12 2.507   Running TypeScript ...
+#12 4.395   Finished TypeScript in 1888ms ...
+#12 4.397   Collecting page data using 4 workers ...
+#12 4.625   Generating static pages using 4 workers (0/3) ...
+#12 4.736 ✓ Generating static pages using 4 workers (3/3) in 110ms
+#12 4.742   Finalizing page optimization ...
+#12 4.757 
+#12 4.759 Route (app)
+#12 4.759 ┌ ○ /
+#12 4.759 └ ○ /_not-found
+#12 4.759 
+#12 4.759 
+#12 4.760 ○  (Static)  prerendered as static content
+#12 4.760 
+#12 DONE 4.8s
+
+#9 [build 2/7] WORKDIR /app
+#9 CACHED
+
+#13 [stage-1 3/3] COPY --from=build --chown=node:node /app /app
+#13 DONE 1.8s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 15.0s done
+#14 exporting manifest sha256:afb6b6d0e9d19e9cb4482b0439ed65310bd9b61d5da056f251510813a0cf2113 0.0s done
+#14 exporting config sha256:9b13cd52c31433e06dab29a79460fad1e2a356ab733fde30d3ee02040de2ef69 0.0s done
+#14 exporting attestation manifest sha256:61a3867550acdf1ed9dc5eeac59a95864d03c74ec08087572d6b68453da3962d 0.0s done
+#14 exporting manifest list sha256:2b111b6de7a8be94e17f7b6a3a4108a76e4f194fcb4ac75a8eb843a6544c69c2 0.0s done
+#14 naming to docker.io/library/assessment13-web:latest done
+#14 unpacking to docker.io/library/assessment13-web:latest
+#14 unpacking to docker.io/library/assessment13-web:latest 3.8s done
+#14 DONE 18.8s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s
+ Image assessment13-web Built 
+ Container assessment13-web-1 Recreate 
+ Container assessment13-web-1 Recreated 
+ Container assessment13-web-1 Starting 
+ Container assessment13-web-1 Started 
+ Container assessment13-web-1 Waiting 
+ Container assessment13-web-1 Healthy 

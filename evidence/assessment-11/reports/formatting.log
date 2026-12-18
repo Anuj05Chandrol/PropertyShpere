@@ -1,0 +1,6 @@
+
+> format:check
+> prettier --check "backend/**/*.ts" "frontend/{app,features}/**/*.{ts,tsx,css}" "scripts/**/*.ts" "tests/**/*.{ts,mjs}" "workers/**/*.ts"
+
+Checking formatting...
+All matched files use Prettier code style!

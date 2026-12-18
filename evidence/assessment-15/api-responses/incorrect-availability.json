@@ -1,0 +1,11 @@
+{
+  "beforeActivation": {
+    "status": 200,
+    "requestId": "9d3d1267-e24f-4582-b1c8-3a4e76a637f6"
+  },
+  "afterActivation": {
+    "status": 404,
+    "requestId": "e6fada38-c7fa-4433-a816-aea571cb9929",
+    "message": "Listing unavailable"
+  }
+}

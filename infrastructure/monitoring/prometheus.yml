@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: propertysphere_api
+    static_configs:
+      - targets: ['api:4000']
+  - job_name: propertysphere_processing
+    static_configs:
+      - targets: ['processing:8000']

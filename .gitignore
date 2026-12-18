@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+.tools/
+.cache/
+node_modules/
+.next/
+__pycache__/
+*.tsbuildinfo
+reports/backups/

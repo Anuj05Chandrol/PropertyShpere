@@ -1,0 +1,11 @@
+flowchart TD
+  Inquiry --> RequestedVisit --> ConfirmedVisit --> CompletedVisit --> Application --> Review
+  Review --> Rejected
+  Review --> Approved --> Draft --> SandboxConsent --> Activation
+  Activation --> DatabaseOverlapCheck
+  DatabaseOverlapCheck --> Conflict
+  DatabaseOverlapCheck --> ActiveLease
+  ActiveLease --> RentSchedule --> Payment
+  ActiveLease --> Deposit
+  ActiveLease --> RenewalOffer --> TenantAcceptance --> DatabaseOverlapCheck
+  ActiveLease --> Maintenance

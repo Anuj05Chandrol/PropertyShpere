@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"NodeNext","target":"ES2023","strict":true,"allowImportingTsExtensions":true,"skipLibCheck":true,"noEmit":true},"include":["backend/**/*.ts","scripts/**/*.ts","workers/**/*.ts","tests/**/*.ts"]}

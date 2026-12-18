@@ -1,0 +1,10 @@
+NAME                                IMAGE                                                                     COMMAND                  SERVICE      CREATED          STATUS                      PORTS
+propertysphere-https-api-1          propertysphere-https-api                                                  "docker-entrypoint.s…"   api          22 seconds ago   Up 19 seconds (healthy)     4000/tcp
+propertysphere-https-database-1     postgres:17-alpine                                                        "docker-entrypoint.s…"   database     6 minutes ago    Up 6 minutes (healthy)      5432/tcp
+propertysphere-https-migrate-1      propertysphere-https-migrate                                              "docker-entrypoint.s…"   migrate      23 seconds ago   Exited (0) 19 seconds ago   
+propertysphere-https-monitoring-1   prom/prometheus                                                           "/bin/prometheus --c…"   monitoring   6 minutes ago    Up 6 minutes                127.0.0.1:9090->9090/tcp
+propertysphere-https-processing-1   sha256:74550a12958fed93b6c0674b27548fdf0229cd1a6fc370f60d9e6df5fd429f31   "python -m uvicorn a…"   processing   6 minutes ago    Up 6 minutes (healthy)      8000/tcp
+propertysphere-https-proxy-1        nginx:alpine                                                              "/docker-entrypoint.…"   proxy        6 minutes ago    Up 6 minutes                127.0.0.1:8443->443/tcp
+propertysphere-https-redis-1        redis:7-alpine                                                            "docker-entrypoint.s…"   redis        6 minutes ago    Up 6 minutes (healthy)      6379/tcp
+propertysphere-https-web-1          propertysphere-https-web                                                  "docker-entrypoint.s…"   web          22 seconds ago   Up 13 seconds (healthy)     3000/tcp
+propertysphere-https-worker-1       propertysphere-https-worker                                               "docker-entrypoint.s…"   worker       22 seconds ago   Up 13 seconds (healthy)     4000/tcp

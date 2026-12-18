@@ -1,0 +1,36 @@
+
+> test:db
+> node --env-file-if-exists=.env --test tests/integration/*.test.ts
+
+✔ public catalog, input validation, authentication and refresh rotation (120.7804ms)
+✖ applies resource scoping and preserves transactional rental invariants (591.2353ms)
+ℹ Synthetic lease 791ce9f3-16ea-403d-894a-fde8dba857e0
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1578.7869
+
+✖ failing tests:
+
+test at tests\integration\workflow.test.ts:44:1
+✖ applies resource scoping and preserves transactional rental invariants (591.2353ms)
+  Error: expected 200 "OK", got 500 "Internal Server Error"
+      at TestContext.<anonymous> (file:///D:/Ayush/Assessment%2013/tests/integration/workflow.test.ts:135:120)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ----
+      at Test._assertStatus (D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:535:14)
+      at D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:591:13
+      at Test._assertFunction (D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:568:13)
+      at Test.assert (D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:432:23)
+      at localAssert (D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:382:38)
+      at Test._releaseServer (D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:224:26)
+      at finish (D:\Ayush\Assessment 13\node_modules\supertest\lib\test.js:384:12)
+      at Request.callback (D:\Ayush\Assessment 13\node_modules\superagent\lib\node\index.js:1101:3)
+      at D:\Ayush\Assessment 13\node_modules\superagent\lib\node\index.js:1409:18
+      at IncomingMessage.<anonymous> (D:\Ayush\Assessment 13\node_modules\superagent\lib\node\parsers\json.js:26:7)

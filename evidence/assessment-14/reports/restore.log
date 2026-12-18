@@ -1,0 +1,6 @@
+ properties | leases | migrations 
+------------+--------+------------
+          6 |      5 |          3
+(1 row)
+
+Restore verified in a disposable, uniquely named database.

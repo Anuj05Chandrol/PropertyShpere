@@ -1,0 +1,45 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/public/listings?city=Bengaluru"
+  },
+  "status": 200,
+  "requestId": "bc6e10d8-3095-4e5f-bd5c-a911f4c62bf9",
+  "body": {
+    "data": [
+      {
+        "id": "30000000-0000-4000-8000-000000000004",
+        "unit_id": "20000000-0000-4000-8000-000000000004",
+        "title": "Canopy Residence",
+        "description": "A light-filled three-bedroom home near parks, shops and transit.",
+        "rent_cents": 6300000,
+        "bedrooms": 3,
+        "property": "Canopy Residence",
+        "city": "Bengaluru",
+        "address": "12 Canopy Avenue, Jayanagar",
+        "latitude": 12.925,
+        "longitude": 77.5938,
+        "image_url": "/properties/canopy-residence.png"
+      },
+      {
+        "id": "30000000-0000-4000-8000-000000000001",
+        "unit_id": "20000000-0000-4000-8000-000000000001",
+        "title": "The Fern House",
+        "description": "A two-bedroom home with shaded balconies, an open kitchen and room to work from home.",
+        "rent_cents": 6800000,
+        "bedrooms": 2,
+        "property": "The Fern House",
+        "city": "Bengaluru",
+        "address": "18 Fern Road, Indiranagar",
+        "latitude": 12.9719,
+        "longitude": 77.6412,
+        "image_url": "/properties/fern-house.png"
+      }
+    ],
+    "meta": {
+      "page": 1,
+      "limit": 12,
+      "total": 2
+    }
+  }
+}

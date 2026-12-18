@@ -1,0 +1,2 @@
+10,000 Haversine calculations with correctness assertions: 0.0065s
+10,000 portfolio calculations with correctness assertions: 0.0073s

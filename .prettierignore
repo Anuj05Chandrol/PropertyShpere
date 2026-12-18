@@ -1,0 +1,12 @@
+node_modules
+frontend/.next
+frontend/next-env.d.ts
+frontend/tsconfig.json
+frontend/tsconfig.tsbuildinfo
+.venv
+.tools
+.cache
+reports
+evidence
+docs
+*.json

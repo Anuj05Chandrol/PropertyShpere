@@ -1,0 +1,12 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/ready"
+  },
+  "status": 200,
+  "requestId": "b0924db1-5de4-4676-bbac-24b805c35ac4",
+  "body": {
+    "database": true,
+    "cache": true
+  }
+}

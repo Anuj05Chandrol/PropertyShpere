@@ -1,0 +1,8 @@
+NAME                        IMAGE                                                                     COMMAND                  SERVICE      CREATED          STATUS                      PORTS
+assessment13-api-1          assessment13-api                                                          "docker-entrypoint.s…"   api          20 seconds ago   Up 17 seconds (healthy)     127.0.0.1:4000->4000/tcp
+assessment13-database-1     postgres:17-alpine                                                        "docker-entrypoint.s…"   database     19 minutes ago   Up 19 minutes (healthy)     5432/tcp
+assessment13-migrate-1      assessment13-migrate                                                      "docker-entrypoint.s…"   migrate      20 seconds ago   Exited (0) 17 seconds ago   
+assessment13-processing-1   sha256:ebc6ce488faaa7f788d7fc84583d65883386f28c5f8e1304dbb82a29779152eb   "python -m uvicorn a…"   processing   19 minutes ago   Up 19 minutes (healthy)     8000/tcp
+assessment13-redis-1        redis:7-alpine                                                            "docker-entrypoint.s…"   redis        19 minutes ago   Up 19 minutes (healthy)     6379/tcp
+assessment13-web-1          assessment13-web                                                          "docker-entrypoint.s…"   web          19 seconds ago   Up 11 seconds (healthy)     127.0.0.1:3100->3000/tcp
+assessment13-worker-1       assessment13-worker                                                       "docker-entrypoint.s…"   worker       19 seconds ago   Up 11 seconds (healthy)     4000/tcp

@@ -1,0 +1,9 @@
+sequenceDiagram
+  Browser->>Express: Credentials
+  Express->>PostgreSQL: Find user and create session
+  Express-->>Browser: Access JWT and refresh token
+  Browser->>Express: Authorized request
+  Express->>PostgreSQL: Check session and resource relationship
+  Express-->>Browser: Data or scoped error
+  Browser->>Express: Refresh token
+  Express->>PostgreSQL: Revoke and replace session atomically

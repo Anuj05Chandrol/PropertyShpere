@@ -1,0 +1,11 @@
+{
+  "first": {
+    "status": 200,
+    "requestId": "749b73e4-aeed-428f-98f6-8fcbad3ffe28"
+  },
+  "second": {
+    "status": 409,
+    "requestId": "d9ce57c3-7337-46f3-add4-b27bfbe5c895",
+    "message": "A matching record already exists"
+  }
+}

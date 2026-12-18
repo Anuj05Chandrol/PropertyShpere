@@ -1,0 +1,4 @@
+flowchart LR
+  FormatAndLint --> Typecheck --> UnitAndComponentTests --> ProcessingTests --> ContractGeneration
+  ContractGeneration --> ComposeConfiguration --> DockerBuild --> SeededIntegration --> Playwright
+  Dependencies --> AdvisoryScan

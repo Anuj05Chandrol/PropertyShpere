@@ -1,0 +1,5 @@
+flowchart LR
+  Filters --> Express --> PublicListingsView
+  PublicListingsView --> Available
+  Available --> Results
+  Available -->|Coordinates supplied| Haversine --> SortedNearbyResults

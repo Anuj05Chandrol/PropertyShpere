@@ -1,0 +1,4 @@
+flowchart LR
+  SandboxWebhook --> TimestampAndHMAC --> EventDedupe --> ScheduleLock --> AmountCheck --> Payment
+  TenantPortal --> TenantScope --> ScheduleLock
+  AmountCheck -->|Mismatch| Rollback

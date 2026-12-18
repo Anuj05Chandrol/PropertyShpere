@@ -1,0 +1,16 @@
+ Container assessment13-database-1 Running 
+ Container assessment13-database-1 Waiting 
+ Container assessment13-database-1 Healthy 
+ Container assessment13-migrate-run-603f8e3d9e59 Creating 
+ Container assessment13-migrate-run-603f8e3d9e59 Created 
+
+> migrate
+> node --env-file-if-exists=.env scripts/migrate.ts --seed
+
+.env not found. Continuing without it.
+Synthetic seed data available
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

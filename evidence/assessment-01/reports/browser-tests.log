@@ -1,0 +1,5 @@
+
+> test:e2e
+> node --env-file-if-exists=.env tests/e2e/capture.mjs
+
+Saved 29 Playwright screenshots

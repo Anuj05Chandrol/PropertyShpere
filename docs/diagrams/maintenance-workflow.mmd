@@ -1,0 +1,6 @@
+stateDiagram-v2
+  [*] --> Open
+  Open --> Assigned: Eligible facility user
+  Assigned --> InProgress: Assigned user or owner
+  InProgress --> Resolved: Record final cost
+  Resolved --> [*]

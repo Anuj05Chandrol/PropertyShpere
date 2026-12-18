@@ -1,0 +1,65 @@
+BEGIN
+               check               |                    actual                     
+-----------------------------------+-----------------------------------------------
+ monthly due dates preserve anchor | {2028-01-31,2028-02-29,2028-03-31,2028-04-30}
+(1 row)
+
+DO
+NOTICE:  Database rejected an unsigned active lease
+NOTICE:  Database rejected a payment amount mismatch
+DO
+          name           |          applied_at           
+-------------------------+-------------------------------
+ 001_core.sql            | 2026-12-05 12:40:17.618784+00
+ 002_workflow_guards.sql | 2026-12-05 12:40:17.618784+00
+ 003_rent_calendar.sql   | 2026-12-05 12:43:10.947883+00
+(3 rows)
+
+  status  | count 
+----------+-------
+ approved |     9
+(1 row)
+
+ status | count 
+--------+-------
+ active |     5
+ draft  |     4
+(2 rows)
+
+       action       | count 
+--------------------+-------
+ activate           |     4
+ application        |     8
+ assign             |     4
+ assignment         |     4
+ deposit            |     4
+ document           |     4
+ inquiry            |     9
+ lease              |     8
+ listing            |     4
+ listing-status     |     7
+ maintenance        |     4
+ maintenance-status |     8
+ offer-renewal      |     4
+ property           |     4
+ renew              |     4
+ return-deposit     |     4
+ review             |    16
+ sandbox-payment    |     3
+ sign               |     8
+ unit               |     4
+ visit              |     8
+ visit-status       |    16
+(22 rows)
+
+         check         | actual 
+-----------------------+--------
+ unreconciled payments |      0
+(1 row)
+
+     check      | actual 
+----------------+--------
+ active overlap |      0
+(1 row)
+
+ROLLBACK

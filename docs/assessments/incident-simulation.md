@@ -1,0 +1,15 @@
+# Incident simulation and regression record
+
+Use synthetic records in the local Compose stack. Each scenario checks an invalid assumption against real state and verifies the implemented control. The reports preserve the observed status, request context and database results. The scenarios exercise the corrected application and constraints.
+
+| Incident | Reproduction in workflow test | Initial-state and database review | Root cause to guard against | Correction and verification |
+| --- | --- | --- | --- | --- |
+| Incorrect availability | Fetch the listing before and after one of two competing activations succeeds | Compare the listing and its unit’s active lease intervals | A published listing alone does not establish current rental availability | The public view excludes an active lease covering the current date. The test expects 200 before activation and 404 afterwards |
+| Duplicate applications | Submit the same renter and unit simultaneously after a completed visit | Inspect the application pair and unique index | A request retry or two server processes can race after a pre-check | Database uniqueness ensures one application and one 409 |
+| Rent payment mismatch | Sign an event with a different amount, then resend the same ID with the correct amount | Compare the event ID and lease schedule amount with the payment row | A signed event authenticates its sender without validating the business amount | The transaction rolls back the event on mismatch. The corrected event stores one payment and repeats are idempotent |
+| Unauthorized document exposure | Upload a synthetic document under a lease. Download as the renter, owner, unrelated renter and facility manager | Inspect the lease and document parent in PostgreSQL without reading file bytes | Resource identifiers alone are insufficient to authorize access | A scoped relationship predicate bounds the download query. Unauthorized reads return 404 |
+| Failed lease workflow | Attempt draft creation before approval, activate before sandbox contract completion and race signed activations | Inspect application state, contract timestamp, active interval and rent schedule | Approval and consent must precede activation. A service-only overlap check can race | State guards, matching application foreign key, database exclusion and one transaction enforce the workflow |
+
+Use the diagnostic lease ID from `reports/integration-tests.log` and the summarized database checks in `reports/database-verification.log`. A request ID from an API failure can be matched to local Docker logs. The initial integration run also exposed a parameter type conflict on an already settled installment. The portal adapter now binds the schedule identifier explicitly as UUID and the integration scenario repeats the operation after webhook settlement.
+
+Recurrence prevention includes keeping concurrent activation in local CI, checking payment idempotency by provider event, and reviewing any changes that affect public availability or document queries.

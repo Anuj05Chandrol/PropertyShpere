@@ -1,0 +1,11 @@
+{
+  "unrelatedTenant": {
+    "status": 404,
+    "requestId": "0fa65de2-72f7-4e81-8f2e-40c95af5eebf",
+    "message": "Resource unavailable"
+  },
+  "authorizedTenant": {
+    "status": 200,
+    "requestId": "09baa088-430b-4504-b90d-87fb2a9f03e6"
+  }
+}

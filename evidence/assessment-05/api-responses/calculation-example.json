@@ -1,0 +1,19 @@
+{
+  "input": {
+    "total_units": 5,
+    "occupied_units": 2,
+    "monthly_rent_cents": 60000,
+    "property_value_cents": 12000000,
+    "arrears_cents": 15000,
+    "maintenance_cost_cents": 5000
+  },
+  "result": {
+    "total_units": 5,
+    "occupied_units": 2,
+    "occupancy_percent": 40.0,
+    "gross_yield_percent": 6.0,
+    "arrears_cents": 15000,
+    "maintenance_cost_cents": 5000,
+    "estimated_valuation_cents": 12000000
+  }
+}

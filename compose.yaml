@@ -1,0 +1,87 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: propertysphere
+      POSTGRES_USER: propertysphere
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Configure POSTGRES_PASSWORD in .env}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U propertysphere -d propertysphere"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  redis:
+    image: redis:7-alpine
+    command: [redis-server, --appendonly, "yes"]
+    volumes: [redis:/data]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  processing:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/processing.Dockerfile
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: &api_build
+      context: .
+      dockerfile: infrastructure/docker/api.Dockerfile
+    environment: &api_env
+      DATABASE_URL: postgresql://propertysphere:${POSTGRES_PASSWORD}@database:5432/propertysphere
+      REDIS_URL: redis://redis:6379
+      ANALYTICS_URL: http://processing:8000
+      JWT_SECRET: ${JWT_SECRET:?Configure JWT_SECRET in .env}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:?Configure WEBHOOK_SECRET in .env}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://127.0.0.1:3100}
+    command: [npm, run, migrate]
+    depends_on:
+      database: {condition: service_healthy}
+  api:
+    build: *api_build
+    environment: *api_env
+    ports: ["127.0.0.1:4000:4000"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      processing: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:4000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  worker:
+    build: *api_build
+    environment: *api_env
+    command: [npm, run, worker]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "const Redis=require('ioredis');const c=new Redis(process.env.REDIS_URL);c.get('propertysphere:worker:heartbeat').then(v=>process.exit(v?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:4000/api/v1}
+    ports: ["127.0.0.1:${WEB_PORT:-3100}:3000"]
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+volumes:
+  database:
+  redis:
+

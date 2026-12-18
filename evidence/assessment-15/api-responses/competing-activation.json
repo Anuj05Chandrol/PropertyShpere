@@ -1,0 +1,11 @@
+{
+  "first": {
+    "status": 200,
+    "requestId": "c00eb72f-5868-4b57-afb4-46ba81c79e3d"
+  },
+  "second": {
+    "status": 409,
+    "requestId": "9307bcf9-6ebe-4270-9e71-b36f5f854063",
+    "message": "An active lease already occupies that date range"
+  }
+}

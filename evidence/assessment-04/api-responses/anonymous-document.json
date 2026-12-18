@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/v1/documents/10000000-0000-4000-8000-000000000001/download"
+  },
+  "status": 401,
+  "requestId": "9dc226f3-117b-4afb-9ac3-9c9adb22a828",
+  "body": {
+    "error": {
+      "message": "Authentication required",
+      "requestId": "9dc226f3-117b-4afb-9ac3-9c9adb22a828"
+    }
+  }
+}

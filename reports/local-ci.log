@@ -1,0 +1,120 @@
+
+> lint
+> eslint .
+
+
+D:\Ayush\Assessment 13\reports\node-coverage\lcov-report\block-navigation.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+D:\Ayush\Assessment 13\reports\node-coverage\lcov-report\prettify.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+D:\Ayush\Assessment 13\reports\node-coverage\lcov-report\sorter.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+D:\Ayush\Assessment 13\reports\node-coverage\lcov-report\theme.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+✖ 4 problems (0 errors, 4 warnings)
+  0 errors and 4 warnings potentially fixable with the `--fix` option.
+
+
+> format:check
+> prettier --check "backend/**/*.ts" "frontend/{app,features}/**/*.{ts,tsx,css}" "scripts/**/*.ts" "tests/**/*.{ts,mjs}" "workers/**/*.ts"
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> typecheck
+> tsc --noEmit
+
+
+> test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.1.2 D:/Ayush/Assessment 13
+      Coverage enabled with v8
+
+
+ Test Files  2 passed (2)
+      Tests  5 passed (5)
+   Start at  18:25:11
+   Duration  2.12s (environment 51%, import 37%, tests 8%, transform 2%, worker 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-----------------------------------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                             
+-------------------|---------|----------|---------|---------|-----------------------------------------------
+All files          |   18.85 |    14.87 |   21.11 |   18.92 |                                               
+ backend/src       |   12.36 |     3.19 |   13.33 |   12.01 |                                               
+  app.ts           |       0 |        0 |       0 |       0 | 13-158                                        
+  auth.ts          |   20.96 |     3.33 |   15.38 |    22.8 | 25-57,63,73-85,95-109,112-125,128-144,147-151 
+  catalog.ts       |   16.32 |     4.54 |       0 |   17.39 | 12,33-50,55-69,72-142,148-153                 
+  db.ts            |   16.66 |      100 |       0 |   16.66 | 8-28                                          
+  errors.ts        |       0 |      100 |       0 |       0 | 4-5                                           
+  resources.ts     |   10.13 |        0 |   15.78 |    9.38 | 102-120,123-132,138-174,263,272-629           
+  sandbox.ts       |      20 |    16.66 |   33.33 |   17.94 | 26-81,84-108                                  
+  scope.ts         |   44.44 |       20 |      60 |   42.85 | 5-6,19-20                                     
+  server.ts        |       0 |        0 |       0 |       0 | 4-31                                          
+ frontend/features |   65.62 |    51.42 |      60 |   68.85 |                                               
+  dialogs.tsx      |   65.62 |    51.42 |      60 |   68.85 | 10-14,73-129,168-176,179,182,188              
+-------------------|---------|----------|---------|---------|-----------------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 18.85% ( 99/525 )
+Branches     : 14.87% ( 43/289 )
+Functions    : 21.11% ( 19/90 )
+Lines        : 18.92% ( 95/502 )
+================================================================================
+============================= test session starts =============================
+platform win32 -- Python 3.11.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Ayush\Assessment 13\python-service
+plugins: anyio-4.16.0, cov-7.1.0
+collected 8 items
+
+tests\test_api.py ...                                                    [ 37%]
+tests\test_calculations.py .....                                         [100%]
+
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10
+  D:\Ayush\Assessment 13\.venv\Lib\site-packages\fastapi\telemetry\_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\Ayush\Assessment 13\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----- generated xml file: D:\Ayush\Assessment 13\reports\python-tests.xml -----
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.0-final-0 _______________
+
+Name                  Stmts   Miss  Cover
+-----------------------------------------
+app\calculations.py      11      0   100%
+app\main.py              63      5    92%
+-----------------------------------------
+TOTAL                    74      5    93%
+Coverage XML written to file ../reports/python-coverage.xml
+======================== 8 passed, 2 warnings in 0.78s ========================
+
+> test:db
+> node --env-file-if-exists=.env --test tests/integration/*.test.ts
+
+✔ public catalog, input validation, authentication and refresh rotation (110.5258ms)
+✔ applies resource scoping and preserves transactional rental invariants (1127.5623ms)
+ℹ Synthetic lease 0311cbcc-6240-4b54-92af-8a8714e34319
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1735.2485
+
+> test:e2e
+> node --env-file-if-exists=.env tests/e2e/capture.mjs
+
+Saved 29 Playwright screenshots

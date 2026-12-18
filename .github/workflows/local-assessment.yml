@@ -1,0 +1,23 @@
+# Assessment reference only. The supported execution path is scripts/ci.ps1.
+name: PropertySphere validation example
+on:
+  workflow_dispatch:
+jobs:
+  validation:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci --cache .cache/npm
+      - run: python -m venv .venv
+      - run: .venv/Scripts/python -m pip install --cache-dir .cache/pip -r python-service/requirements.txt
+      - run: ./scripts/ci.ps1 -SkipBuild -Audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-quality-results
+          path: reports/
